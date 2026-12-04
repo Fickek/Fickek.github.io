@@ -13,13 +13,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icons/ghost-red.svg">
 
-<!-- Предзагрузка ключевых картинок браузером -->
+<!-- Preload first-screen images -->
 <link rel="preload" as="image" href="assets/images/Skyforge_Icon_1.webp">
 <link rel="preload" as="image" href="assets/images/UE5AIHideAndSeekGame_Icon_1.webp">
 <link rel="preload" as="image" href="assets/images/TPSUE5Gameplay_Icon_1.webp">
 <link rel="preload" as="image" href="assets/images/RescueDash_Icon_1.webp">
 
-<!-- Предзагрузка шрифтов -->
+<!-- Preload fonts -->
 <link rel="preload" href="assets/fonts/e3t4euO8T-267oIAQAu6jDQyK3nRivN04w.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/e3t4euO8T-267oIAQAu6jDQyK3nYivN04w.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/e3t4euO8T-267oIAQAu6jDQyK3nWivN04w.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,7 +29,7 @@
 
 <style>
 
-/* cyrillic-ext */
+/* Press Start 2P: headings and pixel text. Local files in assets/fonts, one per character subset */
 @font-face {
   font-family: 'Press Start 2P';
   font-style: normal;
@@ -38,7 +38,6 @@
   src: url('assets/fonts/e3t4euO8T-267oIAQAu6jDQyK3nYivN04w.woff2') format('woff2');
   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
-/* cyrillic */
 @font-face {
   font-family: 'Press Start 2P';
   font-style: normal;
@@ -47,7 +46,6 @@
   src: url('assets/fonts/e3t4euO8T-267oIAQAu6jDQyK3nRivN04w.woff2') format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
-/* greek */
 @font-face {
   font-family: 'Press Start 2P';
   font-style: normal;
@@ -56,7 +54,6 @@
   src: url('assets/fonts/e3t4euO8T-267oIAQAu6jDQyK3nWivN04w.woff2') format('woff2');
   unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
 }
-/* latin-ext */
 @font-face {
   font-family: 'Press Start 2P';
   font-style: normal;
@@ -65,7 +62,6 @@
   src: url('assets/fonts/e3t4euO8T-267oIAQAu6jDQyK3nbivN04w.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-/* latin */
 @font-face {
   font-family: 'Press Start 2P';
   font-style: normal;
@@ -74,8 +70,7 @@
   src: url('assets/fonts/e3t4euO8T-267oIAQAu6jDQyK3nVivM.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-/* Моноширинный шрифт для описаний и основного текста: JetBrains Mono
-   (латиница + кириллица, файлы лежат локально в assets/fonts). */
+/* JetBrains Mono: body text and descriptions */
 @font-face {
   font-family: 'JetBrains Mono';
   font-style: normal;
@@ -123,7 +118,7 @@ body {
 #cabinet{width:100vw;height:100vh;background:var(--cab);border-radius:28px;display:flex;flex-direction:column;padding:18px 18px 14px;gap:10px;position:relative;box-shadow:inset 0 0 0 2px var(--metal2),inset 0 0 0 4px var(--metal),0 0 60px rgba(0,0,0,0.8);}
 #cabinet::before{content:'';position:absolute;inset:4px;border-radius:24px;background:repeating-linear-gradient(135deg,transparent,transparent 4px,rgba(255,255,255,0.012) 4px,rgba(255,255,255,0.012) 5px);pointer-events:none;z-index:0;}
 
-/* SCREEN */
+/* SCREEN: monitor with bezel and scanlines */
 #screen-wrap{flex:1;min-height:0;border-radius:20px;background:#08090c;border:3px solid var(--metal);box-shadow:inset 0 0 56px rgba(0,0,0,0.92),inset 0 0 0 1px rgba(200,255,0,0.08);position:relative;overflow:hidden;z-index:1;}
 #screen-wrap::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,0.12) 0px,rgba(0,0,0,0.12) 1px,transparent 1px,transparent 3px);pointer-events:none;z-index:99;border-radius:17px;}
 #screen-wrap::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 46%,rgba(0,0,0,0.7) 100%);pointer-events:none;z-index:98;border-radius:17px;}
@@ -137,7 +132,7 @@ body {
 #screen-content::-webkit-scrollbar-track{background:transparent;}
 #screen-content::-webkit-scrollbar-thumb{background:var(--ph3);border-radius:2px;}
 
-/* BOOT */
+/* BOOT: startup log and progress bar */
 #boot{position:absolute;inset:0;background:var(--bg);z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity 0.6s;}
 #boot.out{opacity:0;pointer-events:none;}
 .boot-logo{font-family:var(--font);font-size:clamp(12px,2.5vw,22px);color:var(--ph);text-shadow:0 0 24px var(--glow);text-align:center;letter-spacing:4px;}
@@ -147,7 +142,7 @@ body {
 .boot-bar-wrap{width:min(400px,80%);border:1.5px solid var(--ph3);padding:2px;}
 .boot-bar{height:10px;background:var(--ph);box-shadow:0 0 8px var(--glow);width:0%;transition:width 0.05s linear;}
 
-/* INSERT COIN — no button, physical coin slot required */
+/* INSERT COIN: attract screen, entry only through the coin slot */
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
 @keyframes pulse-arrow{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 
@@ -159,7 +154,7 @@ body {
 #main{opacity:0;transition:opacity 0.7s;display:none;}
 #main.visible{opacity:1;}
 
-/* HUD */
+/* HUD: top bar with score, lives and language */
 #hud{background:rgba(0,0,0,0.55);border-bottom:1px solid var(--ph3);display:flex;align-items:center;justify-content:space-between;padding:5px 14px;flex-shrink:0;font-family:var(--font);gap:8px;position:sticky;top:0;z-index:50;}
 .hud-item{display:flex;flex-direction:column;align-items:center;gap:1px;}
 .hud-lbl{color:var(--ph3);font-size:clamp(6px,1vw,8px);letter-spacing:1px;}
@@ -170,13 +165,13 @@ body {
 @keyframes scoreup{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 .hud-val.tick{animation:scoreup 0.1s ease;}
 
-/* SCREEN NAV sticky bottom */
+/* SCREEN NAV: sticks to the bottom of the screen */
 #screen-nav{position:sticky;bottom:0;z-index:50;display:flex;border-top:1px solid var(--ph3);background:rgba(6,6,8,0.97);backdrop-filter:blur(4px);}
 #screen-nav a{font-family:var(--font);font-size:clamp(7px,1.2vw,9px);padding:9px 2px;line-height:1.5;color:var(--ph2);text-decoration:none;border-right:1px solid var(--ph3);transition:all 0.12s;letter-spacing:1px;flex:1;text-align:center;cursor:inherit;}
 #screen-nav a:last-child{border-right:none;}
 #screen-nav a:hover,#screen-nav a.active{background:var(--ph);color:#000;}
 
-/* HERO */
+/* HERO: first screen with the name */
 .hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(16px,3vw,40px) clamp(16px,4vw,48px);position:relative;overflow:hidden;}
 .hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--ph3) 1px,transparent 1px),linear-gradient(90deg,var(--ph3) 1px,transparent 1px);background-size:28px 28px;opacity:0.07;}
 .hero-label{font-family:var(--font);font-size:clamp(8px,1vw,9px);color:var(--ph3);letter-spacing:2px;margin-bottom:16px;}
@@ -213,7 +208,7 @@ body {
 .covlay h3{font-family:var(--font);font-size:clamp(8px,1vw,9px);color:var(--ph);margin-bottom:3px;line-height:1.6;}
 .covlay p{font-family:var(--mono);font-size:clamp(9px,1.2vw,12px);color:var(--ph2);}
 
-/* PROJECTS */
+/* COMMERCIAL PROJECTS */
 .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
 .pcard{background:var(--bg2);border:1px solid var(--ph3);position:relative;overflow:hidden;transition:all 0.18s;}
 .pcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--ph);transform:scaleX(0);transition:transform 0.28s;transform-origin:left;}
@@ -234,7 +229,7 @@ body {
 .ft-copy{font-family:var(--font);font-size:clamp(7px,0.9vw,8px);line-height:1.7;color:var(--ph3);}
 .screen-footer a{color:var(--ph);text-decoration:none;font-family:var(--font);font-size:clamp(7px,0.9vw,8px);letter-spacing:1px;margin-left:16px;cursor:inherit;}
 
-/* LIGHTBOX */
+/* LIGHTBOX: images and video of a work */
 #lb{position:fixed;inset:0;background:rgba(0,0,0,0.96);z-index:9000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.2s;}
 #lb::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(200,255,0,0.015) 0,rgba(200,255,0,0.015) 1px,transparent 1px,transparent 3px);pointer-events:none;}
 #lb.open{opacity:1;pointer-events:all;}
@@ -250,9 +245,7 @@ body {
 .lb-close{position:absolute;top:-12px;right:-12px;width:28px;height:28px;background:var(--ph);border:none;cursor:inherit;font-family:var(--font);font-size:9px;color:#000;display:flex;align-items:center;justify-content:center;}
 .lb-close:hover{background:var(--amber);}
 
-/* =====================
-   CONTROL PANEL
-   ===================== */
+/* CONTROL PANEL: joystick, buttons, coin slot */
 #ctrl-panel{
   flex-shrink:0;
   background:var(--cab2);
@@ -279,7 +272,8 @@ body {
 }
 #joystick-svg{width:100%;height:100%;overflow:visible;display:block;}
 
-/* BUTTONS */
+/* PANEL BUTTONS */
+
 .btns-wrap{
   display:flex;
   flex-direction:row;
@@ -318,7 +312,7 @@ body {
 .btn-arcade:active.btn-blue  {box-shadow:0 1px 0 #112288;}
 .btn-arcade:active.btn-yellow{box-shadow:0 1px 0 #776600;}
 
-/* COIN AREA */
+/* COIN SLOT */
 .coin-area{
   display:flex;
   flex-direction:column;
@@ -358,29 +352,26 @@ body {
 }
 .coin-slot-btn:active{box-shadow:inset 0 6px 10px rgba(0,0,0,0.95);}
 
-/* монетка падает сверху и проваливается в щель. .coin-clip - окно, обрезанное по нижнему
-   краю щели: всё, что ниже щели, не видно, поэтому монетка "уходит внутрь" */
+/* The coin drops into the slot: .coin-clip hides everything below the slot */
 @keyframes coinDrop{
   0%  {transform:translateX(-50%) translateY(-320%);}
   35% {transform:translateX(-50%) translateY(0);}
   100%{transform:translateX(-50%) translateY(105%);}
 }
-/* --btn-b - рамка слота, --slot-h - высота щели (доля высоты слота), --slot-b - толщина рамки щели.
-   --coin-line - где монетка начинает исчезать, от центра щели:
-   0 = по центру щели, 0.5 = по верхнему краю, -0.5 = по нижнему краю.
-   Толщина рамки вычитается: при -0.5 монетка уходит по верхней кромке нижней линии рамки. */
+/* --btn-b slot border, --slot-h slit height (share of the slot), --slot-b slit border width.
+   --coin-line: where the coin starts to disappear (0 slit center, 0.5 top edge, -0.5 bottom edge) */
 .coin-slot-wrap{--btn-b:2px;--slot-h:0.16;--slot-b:1px;--coin-line:-0.5;}
 .coin-clip{position:absolute;left:-30%;right:-30%;top:-320%;bottom:calc(var(--btn-b) + (100% - 2 * var(--btn-b)) * (0.5 + var(--slot-h) * var(--coin-line)) + var(--slot-b));overflow:hidden;pointer-events:none;z-index:20;}
 @keyframes slotHit{0%,100%{box-shadow:inset 0 3px 8px rgba(0,0,0,0.9);}40%{box-shadow:inset 0 3px 8px rgba(0,0,0,0.9),0 0 22px rgba(255,179,0,0.9);border-color:var(--amber);}}
 .coin-slot-btn.hit{animation:slotHit 0.35s ease-out;}
-/* фокус с клавиатуры: вместо второй рамки-обводки слот подсвечивается зелёным */
+/* Keyboard focus lights up the slot instead of an outline */
 .coin-slot-btn:focus-visible{outline:none;border-color:var(--ph);box-shadow:inset 0 3px 8px rgba(0,0,0,0.9),0 0 14px rgba(200,255,0,0.55);}
 .coin-anim{
-  /* пиксельная монетка: спрайт 12x12, нарисован прямо в CSS (SVG из прямоугольников) */
+  /* 12x12 pixel coin, drawn as inline SVG in CSS */
   position:absolute;
   bottom:0;left:50%;
   transform:translateX(-50%) translateY(-320%);
-  /* размер - от монетоприёмника: половина ширины слота (окно .coin-clip шире слота в 1.6 раза) */
+  /* Coin size: half the slot width */
   width:calc(100% / 1.6 * 0.5);
   aspect-ratio:1;
   height:auto;
@@ -403,7 +394,7 @@ body {
   animation:blink 1.8s step-end infinite;
 }
 
-/* ACHIEVEMENT */
+/* ACHIEVEMENT: popup notification */
 #ach{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(160px);background:var(--cab2);border:1px solid var(--amber);box-shadow:0 0 24px rgba(255,179,0,0.35);padding:10px 18px;display:flex;align-items:center;gap:12px;z-index:99999;pointer-events:none;width:min(380px,90vw);transition:transform 0.45s cubic-bezier(0.34,1.56,0.64,1);}
 #ach.show{transform:translateX(-50%) translateY(0);}
 .ach-ico{font-size:18px;flex-shrink:0;}
@@ -457,23 +448,20 @@ body {
 .coin-slot-btn:disabled{opacity:0.3;pointer-events:none;}
 .ctrl-center{display:flex;align-items:center;gap:clamp(6px,1.2vw,14px);flex:1;justify-content:center;}
 
-/* =====================================================
-   v3 ADDITIONS
-   ===================================================== */
 :focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
 .mcard:focus-visible{outline-offset:-2px;z-index:6;}
 
-/* ---------- SCREEN GLASS ---------- */
+/* Screen glass glare */
 .glare{position:absolute;inset:0;pointer-events:none;z-index:100;border-radius:17px;background:linear-gradient(115deg,rgba(255,255,255,0.055) 0 13%,transparent 13% 17%,rgba(255,255,255,0.028) 17% 20%,transparent 20%);}
 
-/* ---------- BUTTON LIGHT-UP ---------- */
+/* Panel buttons light up when pressed */
 .btn-red{--lit:rgba(255,90,90,0.95);}
 .btn-green{--lit:rgba(70,235,120,0.95);}
 .btn-blue{--lit:rgba(90,130,255,0.95);}
 .btn-yellow{--lit:rgba(255,235,60,0.95);}
 .btn-arcade.lit{filter:brightness(1.45) saturate(1.2);box-shadow:0 2px 0 rgba(0,0,0,0.5),0 0 22px 6px var(--lit);}
 
-/* ---------- HUD ---------- */
+/* HUD: extra elements */
 .hud-click{cursor:inherit;}
 .hud-click:hover .hud-val{color:var(--amber);text-shadow:0 0 8px rgba(255,179,0,0.5);}
 .hud-xp{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:rgba(74,102,0,0.35);}
@@ -481,7 +469,7 @@ body {
 .heart{transition:opacity 0.15s,transform 0.15s;}
 .heart.lost{opacity:0.18;transform:scale(0.8);filter:grayscale(1);}
 
-/* ---------- HERO ---------- */
+/* HERO: effects */
 .hero>*:not(.hero-grid):not(.ghost-lane){position:relative;z-index:1;}
 .hero-grid{inset:-40px;transform:translate3d(var(--px,0px),var(--py,0px),0);transition:transform 0.25s ease-out;will-change:transform;}
 .cur{display:inline-block;width:0.6em;height:1em;background:var(--ph);margin-left:3px;vertical-align:-0.12em;box-shadow:0 0 8px var(--glow);animation:blink 1s step-end infinite;}
@@ -513,7 +501,7 @@ body {
 @keyframes ghostBob{0%{transform:translateY(0);}50%{transform:translateY(-2px);}}
 @keyframes eaten{to{transform:scale(0);opacity:0;}}
 
-/* ---------- PORTFOLIO / PROJECT CARDS ---------- */
+/* PORTFOLIO AND PROJECT CARDS */
 .mcard::after,.pcard::after{content:'';position:absolute;inset:4px;pointer-events:none;z-index:6;opacity:0;transition:opacity 0.15s;
   background:
     linear-gradient(var(--ph),var(--ph)) left top/12px 2px no-repeat,
@@ -528,20 +516,20 @@ body {
 .pix{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;z-index:1;display:none;}
 .badge{position:absolute;top:8px;left:8px;z-index:5;font-family:var(--font);font-size:clamp(7px,0.8vw,8px);padding:4px 6px;background:var(--bb,rgba(0,0,0,0.78));border:1px solid var(--bc,var(--amber));color:var(--bc,var(--amber));letter-spacing:1px;pointer-events:none;}
 
-/* ---------- STAGE BANNER ---------- */
+/* Stage banner */
 
-/* ---------- LIGHTBOX GALLERY ---------- */
+/* Lightbox gallery */
 .lb-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:clamp(30px,5vw,44px);height:clamp(44px,8vw,64px);background:rgba(0,0,0,0.75);border:1.5px solid var(--ph);color:var(--ph);font-family:var(--font);font-size:clamp(9px,1.6vw,13px);cursor:inherit;display:none;align-items:center;justify-content:center;transition:background 0.12s,color 0.12s;}
 .lb-arrow:active{background:var(--ph);color:#000;}
 @media (hover:hover){.lb-arrow:hover{background:var(--ph);color:#000;}}
-/* стрелки висят по центру картинки: на ПК снаружи рамки, на телефоне поверх её краёв */
+/* Arrows centered on the image: outside the frame on desktop, over its edges on phones */
 .lb-arrow.prev{left:calc(-1 * clamp(30px,5vw,44px) - 14px);}
 .lb-arrow.next{right:calc(-1 * clamp(30px,5vw,44px) - 14px);}
 @media(max-width:700px){.lb-arrow.prev{left:6px;}.lb-arrow.next{right:6px;}}
 #lb.multi .lb-arrow{display:flex;}
 .lb-count{font-family:var(--font);font-size:clamp(8px,1vw,9px);color:var(--amber);letter-spacing:2px;margin-bottom:8px;min-height:1em;}
 
-/* ---------- TROPHIES PANEL ---------- */
+/* TROPHIES: achievement list window */
 #tp{position:absolute;inset:0;background:rgba(0,0,0,0.82);z-index:151;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.2s;padding:clamp(10px,3vw,24px);}
 #tp.open{opacity:1;pointer-events:all;}
 .tp-box{position:relative;display:flex;flex-direction:column;width:min(480px,100%);max-height:86%;border:2px solid var(--ph);box-shadow:0 0 30px rgba(200,255,0,0.25);background:var(--bg);}
@@ -567,12 +555,12 @@ body {
 #tp-list li.lock b{color:var(--ph3);}
 .tp-txt small{font-family:var(--mono);font-size:clamp(10px,1.2vw,12px);color:var(--ph2);}
 
-/* ---------- RESPONSIVE ---------- */
+/* RESPONSIVE */
 @media(max-width:600px){
   #screen-wrap::before,#screen-wrap::after,.glare{border-radius:5px;}
 }
 
-/* ---------- REDUCED MOTION ---------- */
+/* REDUCED MOTION */
 @media (prefers-reduced-motion:reduce){
   #screen-content{animation:none;}
   .konami-hint,.coin-label,#insert-coin h2,.cur{animation:none;}
@@ -582,7 +570,7 @@ body {
 }
 
 
-/* ---------- PIXEL MODE (см. PIXEL_MODE в скрипте) ---------- */
+/* PIXEL MODE: image pixelation (configured by PIXEL_MODE in the script) */
 .px-hide{visibility:hidden;}
 .px-cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;pointer-events:none;z-index:1;}
 .mcard .px-cv{filter:saturate(0.8) brightness(0.88);}
@@ -591,11 +579,11 @@ body {
 .proj-banner:hover .banner-img-wrap .px-cv{filter:saturate(1);}
 #lb-media{position:relative;}
 #lb-media .px-cv{object-fit:fill;filter:none;}
-/* ---------- CASE FILES: модальный "картотечный шкаф" внутри экрана ---------- */
+/* CASE FILES: test assignment cabinet inside the screen */
 #screen-nav .nav-count{color:var(--amber);text-shadow:0 0 6px rgba(255,179,0,0.6);margin-left:3px;}
 #cf{position:absolute;inset:0;z-index:150;background:rgba(0,0,0,0.82);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.2s;padding:clamp(10px,3vw,24px);}
 #cf.open{opacity:1;pointer-events:all;}
-/* окно тестовых — в том же стиле, что и TROPHIES (.tp-box) */
+/* Window styled like TROPHIES */
 .cf-box{position:relative;display:flex;flex-direction:column;width:min(480px,100%);max-height:86%;border:2px solid var(--ph);box-shadow:0 0 30px rgba(200,255,0,0.25);background:var(--bg);}
 .cf-box::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,0.13) 0,rgba(0,0,0,0.13) 1px,transparent 1px,transparent 3px);pointer-events:none;z-index:2;}
 .cf-box .lb-close{position:absolute;top:8px;right:8px;z-index:4;}
@@ -622,7 +610,7 @@ body {
 .cf-file:hover,.cf-file:focus-visible{background:rgba(255,179,0,0.08);}
 .cf-file-name{flex:1;min-width:0;font-family:var(--mono);font-size:clamp(10px,1.2vw,12px);color:var(--ph2);line-height:1.5;}
 .cf-file-open{flex-shrink:0;font-family:var(--font);font-size:clamp(7px,1vw,8px);color:var(--amber);white-space:nowrap;}
-/* Konami — только для ПК: на сенсорных экранах подсказку прячем */
+/* Konami hint is desktop only */
 @media (hover:none) and (pointer:coarse){.konami-hint{display:none;}}
 #tp-list li.secret{border-color:#ffd700;background:rgba(255,215,0,0.08);}
 
@@ -630,17 +618,14 @@ body {
   .cf-box{width:100%;}
 }
 
-/* =====================================================
-   v4: LANGUAGE SWITCH · CV MENU · PROJECT WINDOW · SOUND
-   ===================================================== */
-/* язык в HUD */
+/* Language switch in the HUD */
 .lang-val{display:flex;align-items:center;gap:3px;}
 .lang-val span{opacity:0.35;}
 .lang-val span.on{opacity:1;}
 .lang-val i{font-style:normal;opacity:0.35;}
 #screen-nav .ns{display:none;}
 
-/* выпадающее меню CV (hero и футер) */
+/* CV menu (hero and footer) */
 .cv-dd{position:relative;display:inline-block;align-self:flex-start;margin-bottom:22px;}
 #hero .cv-dd{z-index:3;}
 #hero .cv-menu{left:calc(100% + 6px);top:0;min-width:0;}
@@ -660,7 +645,7 @@ body {
 .screen-footer .cv-dd{margin:0 0 0 16px;}
 .screen-footer .cv-btn{font-size:clamp(7px,0.9vw,8px);padding:5px 10px;border-width:1px;box-shadow:none;}
 
-/* окно коммерческого проекта (в стиле TROPHIES) */
+/* Commercial project window */
 .pcard[data-case]{cursor:inherit;}
 .pcard:focus-visible::after{opacity:1;}
 .pcard{display:flex;flex-direction:column;}
@@ -679,10 +664,10 @@ body {
 #cs-list li::before{content:'\25B8';position:absolute;left:0;top:0;color:var(--amber);}
 .cs-skip{margin-top:16px;font-family:var(--font);font-size:clamp(6px,0.8vw,7px);color:var(--ph3);letter-spacing:1px;min-height:1.2em;}
 
-/* язык документа в списке тестовых */
+/* Document language tag in the test list */
 .cf-doc-lang{flex-shrink:0;font-family:var(--font);font-size:7px;color:var(--ph3);border:1px solid var(--ph3);padding:3px 4px;}
 
-/* кнопка звука на панели + красный индикатор над ней */
+/* Sound button and its indicator */
 .snd-area{display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0;}
 .snd-led{width:8px;height:8px;border-radius:50%;background:#1c0808;border:1px solid #000;box-shadow:inset 0 1px 2px rgba(0,0,0,0.8);transition:background 0.12s,box-shadow 0.12s;}
 .snd-led.on{background:#ff2b2b;box-shadow:0 0 6px #ff2b2b,0 0 14px rgba(255,43,43,0.7);}
@@ -696,7 +681,7 @@ body {
 .snd-label{font-family:var(--font);font-size:clamp(6px,0.9vw,8px);color:#8a8fa5;letter-spacing:1px;text-align:center;line-height:1.8;}
 
 @media(max-width:600px){
-  .screw{display:none;}  /* на узком экране винты перекрывали крайние пункты HUD и меню */
+  .screw{display:none;}  /* screws hidden so they do not cover the HUD and menu */
   #screen-nav a{letter-spacing:0;}
   #screen-nav .nl{display:none;}
   #screen-nav .ns{display:inline;}
@@ -706,21 +691,21 @@ body {
   .ft-links>*:first-child{margin-left:0;}
 }
 
-/* окно получает фокус программно, рамка фокуса ему не нужна */
+/* Window is focused from the script, no focus ring needed */
 [tabindex="-1"]:focus{outline:none;}
 
-/* запасной экран, если у посетителя выключен JavaScript */
+/* Fallback screen without JavaScript */
 .nojs{position:fixed;inset:0;z-index:100000;background:var(--bg);color:var(--ph2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font-family:var(--mono);font-size:15px;line-height:1.7;cursor:auto;}
 .nojs h1{font-family:var(--font);font-size:clamp(16px,4vw,32px);color:var(--ph);line-height:1.5;}
 .nojs a{color:var(--ph);margin:0 8px;}
 .nojs small{color:var(--ph3);font-size:13px;}
 
-/* сенсорные экраны: наведения нет, поэтому название работы видно всегда */
+/* Touch screens: work title is always visible */
 @media (hover:none){
   .covlay{opacity:1;background:linear-gradient(to top,rgba(0,0,0,0.9) 0%,rgba(0,0,0,0.35) 45%,transparent 70%);}
 }
 
-/* краткое описание тестового под названием */
+/* Short test description under the title */
 .cf-file-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
 .cf-file-desc{font-family:var(--mono);font-size:clamp(10px,1.1vw,11px);color:var(--ph3);line-height:1.5;}
 .cf-file:hover .cf-file-desc{color:var(--ph2);}
@@ -782,7 +767,7 @@ body {
           <h1 class="glitch" aria-label="Daniil Pavlov"><span data-text="DANIIL" aria-hidden="true">DANIIL</span><span data-text="PAVLOV" aria-hidden="true">PAVLOV</span></h1>
           <h2 data-i18n="hero_sub">3.5+ YRS · PC &amp; MOBILE F2P</h2>
           <p class="hero-desc" id="hero-desc"><span id="hero-type">Systems · LiveOps · Events · Economy<br>UE5 · Unity · C++ · Blueprint · SQL</span></p>
-          <!-- CV: ссылки на резюме задаются в одном месте - CV_LINKS в скрипте (и продублированы в <noscript> вверху) -->
+          <!-- CV menu: links are set in CV_LINKS in the script (duplicated in <noscript>) -->
           <div class="cv-dd">
             <button class="cv-btn" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleCV(this)"><span data-i18n="cv_btn">DOWNLOAD CV</span><span class="cv-arr"></span></button>
             <div class="cv-menu" role="menu">
@@ -797,11 +782,10 @@ body {
           <div class="sec-header fu"><span class="sec-num">STAGE 01</span><h2 class="sec-title" data-i18n="sec_portfolio">PORTFOLIO</h2>
             <div class="sec-line"></div>
           </div>
-          <!-- Настройки карточки (все необязательные, пишутся в тег .mcard / .pcard):
-               data-pixel="on|off|32"       пикселизация картинки (число = blocks); по умолчанию берётся PIXEL_MODE
-               data-pixel-open="on|off|32"  то же, но только для открытого окна (если нет, берётся data-pixel)
-                плашка в левом верхнем углу (только .mcard; тексты и цвета - BADGES в скрипте)
-          -->
+          <!-- Optional .mcard / .pcard attributes:
+               data-pixel="on|off|32"  image pixelation (number = blocks across)
+               data-pixel-open="..."   same for the opened window
+               data-badge="video|play|wip"  corner badge (.mcard only) -->
           <div class="port-grid">
             <div data-badge="video" class="mcard lg fu" data-group="hide" data-type="youtube" data-youtube-id="F5lmJn4IcvU" data-title="UE5 AI Hide &amp; Seek" data-desc="Hide-and-seek prototype where AI bots play against each other on their own: Behavior Trees, custom BT tasks and EQS" data-title-ru="UE5: ИИ-прятки" data-desc-ru="Прототип пряток, в котором боты сами играют друг с другом: Behavior Trees, свои BT Tasks и EQS" onclick="openLB(this);">
               <div class="vthumb">
@@ -973,27 +957,14 @@ body {
           <a href="#projects"               onclick="navClick(event,'projects')"><span class="nl" data-i18n="nav_projects">COMMERCIAL PROJECTS</span><span class="ns" data-i18n="nav_projects_s">PROJECTS</span></a>
           <a href="#" id="casefiles-tab"    onclick="openCF(event)"><span class="nl" data-i18n="nav_tests">TEST ASSIGNMENTS</span><span class="ns" data-i18n="nav_tests_s">TESTS</span><span class="nav-count" id="cf-nav-count"></span></a>
         </nav>
-      </div><!-- /main -->
+      </div>
 
-    </div><!-- /screen-content -->
+    </div>
 
-    <!-- ======================================================================
-         CASE FILES — модальный "шкаф" с тестовыми заданиями (ссылки на Google
-         Docs). Открывается вкладкой CASE FILES в нижнем меню, занимает часть
-         экрана и визуально остаётся ВНУТРИ монитора автомата (сидит внутри
-         #screen-wrap, а не поверх всего корпуса, как трофеи или лайтбокс).
-
-         Как добавить ящик: скопируй один <div class="cf-drawer">...</div>
-         целиком внутрь #cf-drawers.
-           .cf-drawer-name    -> название ящика/категории (например ECONOMY)
-           .cf-drawer-count   -> сколько файлов внутри, просто текст
-         Как добавить файл внутри ящика: скопируй один <a class="cf-file">...</a>
-         внутрь .cf-drawer-files того ящика.
-           href="#"           -> вставь сюда ссылку на Google Doc
-           .cf-file-name      -> название тестового задания
-         Счётчик "CASE FILES (N)" в нижнем меню пересчитывается сам при загрузке
-         страницы по количеству .cf-file — ничего отдельно обновлять не нужно.
-         ====================================================================== -->
+    <!-- CASE FILES: test assignment cabinet, opened from the bottom menu.
+         Drawer: <div class="cf-drawer"> with .cf-drawer-name and .cf-drawer-count.
+         File: <a class="cf-file" href="link"> with .cf-file-name inside .cf-drawer-files.
+         The CASE FILES (N) counter in the menu updates itself. -->
     <div id="cf" onclick="closeCFbg(event)" role="dialog" aria-modal="true" aria-label="Case files">
       <div class="cf-box">
         <div class="cf-head">
@@ -1129,7 +1100,7 @@ body {
       </div>
     </div>
 
-    <!-- TROPHIES — окно внутри #screen-wrap, открывается на мониторе автомата -->
+    <!-- TROPHIES: window inside the screen -->
     <div id="tp" onclick="closeTPbg(event)" role="dialog" aria-modal="true" aria-label="Trophies">
       <div class="tp-box">
         <div class="tp-head"><h2><span data-i18n="tp_title">TROPHIES</span><span id="tp-count"></span></h2></div>
@@ -1141,7 +1112,7 @@ body {
       </div>
     </div>
 
-    <!-- PROJECT WINDOW — подробности коммерческого проекта (тексты в CASES в скрипте) -->
+    <!-- PROJECT WINDOW: texts live in CASES in the script -->
     <div id="cs" onclick="closeCSbg(event)" role="dialog" aria-modal="true" aria-label="Project details">
       <div class="tp-box cs-box" onclick="csSkip()">
         <div class="tp-head"><h2 id="cs-title"></h2></div>
@@ -1154,7 +1125,7 @@ body {
         </div>
       </div>
     </div>
-  </div><!-- /screen-wrap -->
+  </div>
 
   <!-- LIGHTBOX -->
   <div id="lb" onclick="closeLBbg(event)" role="dialog" aria-modal="true" aria-label="Project viewer">
@@ -1173,7 +1144,7 @@ body {
   <!-- CONTROL PANEL -->
   <div id="ctrl-panel">
 
-    <!-- Sound: кнопка + красный индикатор (горит = звук включён) -->
+    <!-- Sound: button and indicator (lit = sound on) -->
     <div class="snd-area">
       <span class="snd-led on" id="snd-led" aria-hidden="true"></span>
       <button class="snd-btn" id="snd-btn" type="button" onclick="toggleSound()" aria-pressed="true" aria-label="Sound on/off">
@@ -1254,8 +1225,8 @@ body {
       <div class="coin-label">INSERT<br>COIN</div>
     </div>
 
-  </div><!-- /ctrl-panel -->
-</div><!-- /cabinet -->
+  </div>
+</div>
 
 <div id="ach">
   <div class="ach-ico" id="ach-ico">🏆</div>
@@ -1265,22 +1236,18 @@ body {
 <script>
 const REDUCED=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-/* STORAGE: localStorage может быть недоступен (приватный режим), поэтому через try */
+/* STORAGE: localStorage wrapped in try, it can be unavailable in private mode */
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 
-/* SOUND ON/OFF: кнопка SOUND на панели, выбор запоминается */
+/* SOUND ON/OFF: the choice is remembered */
 let MUTED=lsGet('pv_muted')==='1';
 
-/* =====================================================================
-   LANGUAGE (EN / RU)
-   Английский текст лежит прямо в HTML. Русский - в I18N.ru по ключу из
-   атрибута data-i18n. Чтобы перевести новый элемент: добавь ему
-   data-i18n="my_key" и строку my_key в I18N.ru.
-   Карточки портфолио переводятся атрибутами data-title-ru / data-desc-ru.
-   Тексты окон коммерческих проектов - в CASES (ниже).
-   По умолчанию язык берётся из браузера, выбор запоминается.
-   ===================================================================== */
+/* LANGUAGE (EN / RU)
+   English text lives in the HTML, Russian in I18N.ru by the data-i18n key.
+   New element: add data-i18n="key" and a key line in I18N.ru.
+   Cards: data-title-ru / data-desc-ru. Project windows: CASES.
+   Defaults to the browser language, the choice is remembered. */
 let LANG=(function(){
   const v=lsGet('pv_lang');
   if(v==='ru'||v==='en')return v;
@@ -1331,33 +1298,16 @@ function t(k){
   const v=I18N[LANG][k];
   return v!==undefined?v:(I18N.en[k]!==undefined?I18N.en[k]:'');
 }
-/* текст карточки портфолио на текущем языке: f = 'title' или 'desc' */
+/* Card text in the current language: f = title or desc */
 function cardText(card,f){
   return (LANG==='ru'&&card.dataset[f+'Ru'])||card.dataset[f]||'';
 }
 
-/* =====================================================================
-   PIXEL MODE: пикселизация картинок (миниатюра карточки, баннер проекта
-   и картинка в открытом окне).
-
-   НАСТРОЙКА ПО КАЖДОЙ КАРТИНКЕ (пишется в тег карточки .mcard / .pcard):
-     data-pixel="on"         пикселизировать (blocks берётся из PIXEL_MODE)
-     data-pixel="32"         пикселизировать, 32 блока по ширине картинки
-     data-pixel="off"        не пикселизировать
-     data-pixel-open="..."   то же самое, но только для открытого окна
-                             (если не указан, берётся значение data-pixel)
-   Если data-pixel не указан, картинка ведёт себя по значению по умолчанию:
-     enabled:false  - выключено   |   enabled:true - включено для всех
-   blocks - сколько "пикселей" по ширине картинки. Меньше = крупнее пиксели
-   (32 очень грубо, 64 по умолчанию, 128 мягко).
-
-   БЫСТРАЯ ПРОВЕРКА без правки кода (в адресе страницы):
-     index.html?pixel        включить по умолчанию для всех
-     index.html?pixel=32     то же, с 32 блоками
-     index.html?pixel=off    выключить ВСЁ (даже картинки с data-pixel)
-
-   Видео YouTube в открытом окне (iframe) пикселизировать нельзя.
-   ===================================================================== */
+/* PIXEL MODE: pixelation of card images, banners and the opened window.
+   Default for all: enabled. blocks = pixels across (32 coarse, 64, 128 soft).
+   Per card: data-pixel / data-pixel-open (see the card markup).
+   Quick test without editing code: ?pixel, ?pixel=32, ?pixel=off (disable everything).
+   YouTube videos are not pixelated. */
 const PIXEL_MODE={enabled:false,blocks:64,forceOff:false};
 (function(){
   const q=new URLSearchParams(window.location.search);
@@ -1369,8 +1319,7 @@ const PIXEL_MODE={enabled:false,blocks:64,forceOff:false};
   if(n>=8&&n<=512)PIXEL_MODE.blocks=n;
 })();
 
-/* Сколько блоков применить к картинке этой карточки (0 = не пикселизировать).
-   open=true - для картинки в открытом окне. */
+/* Blocks for the card image (0 = no pixelation), open = for the opened window */
 function pixelBlocksFor(card,open){
   if(PIXEL_MODE.forceOff)return 0;
   const def=PIXEL_MODE.enabled?PIXEL_MODE.blocks:0;
@@ -1383,7 +1332,7 @@ function pixelBlocksFor(card,open){
   return (n>=8&&n<=512)?n:def;
 }
 
-/* AUDIO */
+/* AUDIO: short WebAudio sounds */
 let AC;
 function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC;}
 function beep(f,d,t='square',v=0.07){if(MUTED)return;try{const c=ac(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+d);o.start();o.stop(c.currentTime+d);}catch(e){}}
@@ -1398,7 +1347,7 @@ function ghostSnd(){beep(880,.05,'square',.06);setTimeout(()=>beep(440,.12,'sawt
 function lifeSnd(){beep(196,.2,'sawtooth',.05);}
 function tickEl(el){el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick');}
 
-/* ACHIEVEMENTS (i = icon, n = name, h = hint shown in the trophy list, hr = the same hint in Russian) */
+/* ACHIEVEMENTS: i icon, n name, h hint in the list, hr the same hint in Russian */
 const ACH={
   boot:{i:'🎮',n:'PORTFOLIO LOADED',h:'Insert a coin to start',hr:'Опусти монету, чтобы начать'},
   coin_first:{i:'🪙',n:'FIRST COIN INSERTED',h:'Use the coin slot',hr:'Используй монетоприёмник'},
@@ -1417,7 +1366,7 @@ const ACH={
   konami:{i:'⭐',n:'C-C-C-COMBO!',h:'Secret: ↑ ↑ ↓ ↓ ← → ← → B A',hr:'Секрет: ↑ ↑ ↓ ↓ ← → ← → B A',secret:true}
 };
 const earned=new Set();
-/* секретные ачивки (secret:true) не входят в общий счёт и не видны в списке, пока не получены */
+/* Secret ones (secret:true) are not counted and stay hidden until unlocked */
 function achProgress(){
   const keys=Object.keys(ACH).filter(k=>!ACH[k].secret);
   const got=keys.filter(k=>earned.has(k)).length;
@@ -1459,7 +1408,7 @@ function loseLife(){
   }
 }
 
-/* 1. ФОНОВАЯ ЗАГРУЗКА КАРТИНОК */
+/* Background image preload */
 const imageUrls = [
   "assets/images/Skyforge_Icon_1.webp",
   "assets/images/UE5AIHideAndSeekGame_Icon_1.webp",
@@ -1480,7 +1429,7 @@ function preloadImages() {
   });
 }
 
-/* BOOT LOGIC */
+/* BOOT: log lines, then INSERT COIN */
 const LINES=[
   {t:'> PAVLOV PORTFOLIO v2.0',d:260},
   {t:'> CHECKING HARDWARE...',d:180},
@@ -1520,13 +1469,13 @@ function showInsertCoin(){
   },650);
 }
 
-/* HERO: typewriter for the description */
+/* HERO: typewriter description */
 const HERO_LINES={
   en:['Systems · LiveOps · Events · Economy','UE5 · Unity · C++ · Blueprint · SQL'],
   ru:['Системы · LiveOps · Ивенты · Экономика','UE5 · Unity · C++ · Blueprint · SQL']
 };
 let heroIv=0;
-/* показать описание целиком, без анимации (смена языка, reduced motion) */
+/* Full description without animation (language change, reduced motion) */
 function heroStatic(){
   const el=document.getElementById('hero-type');
   if(!el)return;
@@ -1604,7 +1553,7 @@ function initGhosts(){
   if('ResizeObserver' in window)new ResizeObserver(sizeHero).observe(document.getElementById('hero'));
 }
 
-/* HERO: parallax grid follows the mouse */
+/* HERO: grid follows the mouse */
 (function(){
   const grid=document.getElementById('hero-grid');
   if(!grid||REDUCED)return;
@@ -1620,7 +1569,7 @@ function initGhosts(){
   });
 })();
 
-/* INSERT COIN triggers enterSite */
+/* INSERT COIN: the coin enters the site */
 let gameStarted=false;
 function enterSite(){
   if(gameStarted)return;
@@ -1637,7 +1586,7 @@ function enterSite(){
   setTimeout(()=>showAch('boot'),1200);
 }
 
-/* LIGHTBOX (gallery within one project group) */
+/* LIGHTBOX: gallery within one work */
 let lbList=[],lbIdx=0;
 function openLB(card){
   openSnd();scoreAdd(100);
@@ -1665,7 +1614,7 @@ function renderLB(){
   document.getElementById('lb-count').textContent=multi?(lbIdx+1)+' / '+lbList.length:'';
   document.getElementById('lb').classList.toggle('multi',multi);
 }
-/* заголовок и описание в открытом окне, на текущем языке */
+/* Window title and description in the current language */
 function renderLBText(){
   const card=lbList[lbIdx];
   if(!card)return;
@@ -1689,7 +1638,7 @@ function closeLB(){
 }
 function closeLBbg(e){if(e.target===document.getElementById('lb'))closeLB();}
 
-/* TROPHIES PANEL */
+/* TROPHIES */
 function renderTP(){
   document.getElementById('tp-list').innerHTML=Object.keys(ACH).filter(k=>!ACH[k].secret||earned.has(k)).map(k=>{
     const d=ACH[k],got=earned.has(k);
@@ -1745,7 +1694,7 @@ document.addEventListener('keydown',e=>{
   });
 })();
 
-/* NAV */
+/* SCREEN NAV */
 function navClick(e,id){
   e.preventDefault();selSnd();scoreAdd(50);
   const sc=document.getElementById('screen-content');
@@ -1754,7 +1703,7 @@ function navClick(e,id){
   navLock=true;               // выбранный пункт остаётся подсвеченным, пока посетитель сам не начнёт листать
   navSet(id);
 }
-/* NAV: подсветка пункта меню по разделу, который сейчас на экране */
+/* Highlight the menu item of the visible section */
 const NAV_SECTIONS=['hero','portfolio','projects'];
 let navLock=false;
 function navSet(id){
@@ -1771,7 +1720,7 @@ function updateNav(){
   navSet(cur);
 }
 
-/* XP BAR: полоска прогресса прокрутки под HUD */
+/* XP BAR: scroll progress under the HUD */
 function updateProgress(){
   const sc=document.getElementById('screen-content');
   const max=sc.scrollHeight-sc.clientHeight;
@@ -1779,12 +1728,12 @@ function updateProgress(){
   document.getElementById('xp-fill').style.width=(p*100).toFixed(1)+'%';
 }
 
-/* SCROLL & OBSERVER */
+/* Sections reveal on scroll */
 const obs=new IntersectionObserver(es=>{
   es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');scoreAdd(10);}});
 },{threshold:.1,root:document.getElementById('screen-content')});
 
-/* PIXEL MODE: downscale once, show it as a hard-edged canvas on top of the <img> */
+/* PIXEL MODE: downscale once and draw on a canvas over the <img> */
 const PX_CACHE=new Map();
 function pixelSmall(img,blocks){
   const key=(img.currentSrc||img.src)+'|'+blocks;
@@ -1827,15 +1776,14 @@ function applyPixel(img,blocks){
   else img.addEventListener('load',go,{once:true});
 }
 
-/* BADGES: плашка на карточке портфолио говорит, ЧТО можно сделать с работой.
-   Пишется в тег карточки: data-badge="video" | "play" | "wip". */
+/* BADGES: what the visitor can do with a work, data-badge="video|play|wip" */
 const BADGES={
   video:{en:'VIDEO',ru:'ВИДЕО',color:'#ffb300',bg:'#1a1200'},
   play:{en:'PLAYABLE',ru:'МОЖНО ПОИГРАТЬ',color:'#33e0ff',bg:'#001a22'},
   wip:{en:'IN PROGRESS',ru:'В РАБОТЕ',color:'#2dd11b',bg:'#001a05'}
 };
 
-/* CARDS: pixel "focus" on hover, badges, keyboard access */
+/* CARDS: pixel focus on hover, badges, keyboard access */
 function pixelFocus(card){
   if(REDUCED||pixelBlocksFor(card,false))return;
   const img=card.querySelector('img');
@@ -1891,7 +1839,7 @@ function initCards(){
     c.setAttribute('aria-label',c.dataset.title||'Open project');
     c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click();}});
   });
-  /* коммерческие проекты: клик / Enter открывает окно с подробностями */
+  /* Click or Enter on a project opens its details window */
   document.querySelectorAll('.pcard[data-case]').forEach(c=>{
     c.tabIndex=0;
     c.setAttribute('role','button');
@@ -1906,7 +1854,8 @@ function initCards(){
   });
 }
 
-/* BUTTONS */
+/* PANEL BUTTONS */
+
 const BTN_NOTE={red:440,green:660,blue:550,yellow:330};
 function btnPress(color){
   beep(BTN_NOTE[color],.09,'square',.07);scoreAdd(25);
@@ -1925,7 +1874,7 @@ function insertCoin(){
   const clip=document.createElement('div');clip.className='coin-clip';
   const coin=document.createElement('div');coin.className='coin-anim';
   clip.appendChild(coin);wrap.appendChild(clip);setTimeout(()=>clip.remove(),950);
-  /* звук и вспышка щели - в момент, когда монетка касается щели (35% анимации) */
+  /* Sound and flash when the coin touches the slot (35% of the animation) */
   const land=REDUCED?0:315;
   setTimeout(()=>{coinSnd();slot.classList.remove('hit');void slot.offsetWidth;slot.classList.add('hit');},land);
   if(!gameStarted) enterSite();
@@ -1961,13 +1910,13 @@ function checkPortfolioAch(card){
 /* HOVER & KONAMI */
 document.querySelectorAll('.mcard,.pcard,.tag,.cf-drawer-face,.cf-file,.cv-btn,.cv-item').forEach(el=>el.addEventListener('mouseenter',()=>hvSnd()));
 
-/* TEST ASSIGNMENTS — клик по файлу: звук и очки; ссылка "#" никуда не ведёт */
+/* Test assignment click: sound and points (a "#" link goes nowhere) */
 function briefClick(e,a){
   selSnd();scoreAdd(75);
   if(!a.getAttribute('href')||a.getAttribute('href')==='#')e.preventDefault();
 }
 
-/* CASE FILES — модальный шкаф, живёт внутри #screen-wrap (не поверх всего автомата) */
+/* CASE FILES: cabinet inside the screen */
 function openCF(e){
   e.preventDefault();openSnd();
   document.getElementById('screen-content').classList.add('no-scroll');
@@ -2013,15 +1962,10 @@ function cfPageDown(){
   sc.scrollBy({top:sc.clientHeight*0.8,behavior:'smooth'});
 }
 
-/* =====================================================================
-   PROJECT WINDOW: окно с подробностями коммерческого проекта.
-   Открывается кликом по карточке .pcard с атрибутом data-case="ключ".
-   Текст печатается "в реальном времени"; клик по окну показывает его
-   сразу целиком. При повторном открытии текст показывается без печати.
-     title - заголовок окна      meta - студия · даты · платформа
-     role  - должность           pts  - пункты (что делал)
-   CS_SPEED - сколько символов печатается за один тик (больше = быстрее).
-   ===================================================================== */
+/* PROJECT WINDOW: commercial project details (.pcard with data-case="key").
+   Text is typed out, a click shows it all, reopening skips the typing.
+   Fields: title, meta (studio · dates · platform), role, pts (what I did).
+   CS_SPEED = characters per tick. */
 const CS_SPEED=4,CS_TICK=16;
 const CASES={
   nda:{
@@ -2090,7 +2034,7 @@ function openCS(card){
   modalFocus('cs');
   renderCS(false);
 }
-/* instant=true - показать текст сразу (смена языка при открытом окне) */
+/* instant=true: show the text at once (language change while open) */
 function renderCS(instant){
   clearInterval(csIv);csIv=0;
   const d=csData=CASES[csKey][LANG]||CASES[csKey].en;
@@ -2138,8 +2082,7 @@ function closeCS(){
 }
 function closeCSbg(e){if(e.target===document.getElementById('cs'))closeCS();}
 
-/* MODALS: при открытии окна фокус клавиатуры переходит в него, Tab ходит только
-   по элементам окна, после закрытия фокус возвращается туда, где был. */
+/* MODALS: focus moves into the window, Tab stays inside, focus returns on close */
 let modalPrev=null;
 function modalFocus(id){
   const m=document.getElementById(id);
@@ -2166,9 +2109,8 @@ document.addEventListener('keydown',e=>{
   else if(!e.shiftKey&&a===last){e.preventDefault();first.focus();}
 });
 
-/* CV MENU: выпадающее меню с выбором версии резюме (EN / RU).
-   Ссылки ведут на PDF в папке Google Drive "Резюме/ForSite" (открыты всем по ссылке).
-   Чтобы обновить резюме, не меняя ссылку: в Drive у файла "Управление версиями" -> загрузить новую версию. */
+/* CV MENU: EN / RU resume, PDFs in Google Drive "Резюме/ForSite".
+   To update without changing the link: Drive "Manage versions" -> upload new version. */
 const CV_LINKS={
   en:'https://drive.google.com/file/d/1kVmJ-X8w0aQM5Qgb-I5Qt3zxFxHCi4ak/view?usp=sharing',
   ru:'https://drive.google.com/file/d/12IximlO_lVVIP4YwewO58Ox-wBf1nC3e/view?usp=sharing'
@@ -2188,14 +2130,14 @@ function toggleCV(btn){
   if(was){closeSnd();return;}
   dd.classList.remove('flip');
   dd.classList.add('open');btn.setAttribute('aria-expanded','true');openSnd();
-  /* если меню не влезает в экран справа - открываем его влево от кнопки */
+  /* If the menu does not fit on the right, open it to the left */
   const m=dd.querySelector('.cv-menu'),box=document.getElementById('screen-wrap').getBoundingClientRect();
   if(m.getBoundingClientRect().right>box.right-6)dd.classList.add('flip');
 }
 function cvPick(){selSnd();scoreAdd(150);setTimeout(closeCVs,60);}
 document.addEventListener('click',e=>{if(!e.target.closest('.cv-dd'))closeCVs();});
 
-/* SOUND BUTTON: красный индикатор горит, когда звук включён */
+/* SOUND BUTTON: indicator is lit while sound is on */
 function renderSound(){
   const led=document.getElementById('snd-led'),btn=document.getElementById('snd-btn');
   if(led)led.classList.toggle('on',!MUTED);
@@ -2208,7 +2150,7 @@ function toggleSound(){
   if(!MUTED)selSnd();
 }
 
-/* LANGUAGE: применить текущий язык ко всей странице */
+/* LANGUAGE: apply to the whole page */
 function applyLang(){
   document.documentElement.lang=LANG;
   document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
@@ -2226,7 +2168,7 @@ function applyLang(){
   if(document.getElementById('cs').classList.contains('open'))renderCS(true);
 }
 function initLang(){
-  /* английские строки берём из HTML, чтобы не дублировать их в I18N.en */
+  /* English strings come from the HTML */
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const k=el.dataset.i18n;
     if(I18N.en[k]===undefined)I18N.en[k]=el.textContent;
@@ -2263,7 +2205,7 @@ document.addEventListener('DOMContentLoaded', () => {
       updateNav();
     });
   },{passive:true});
-  /* ручная прокрутка (колесо, тач, клавиши, полоса прокрутки) снимает фиксацию пункта меню */
+  /* Manual scroll releases the pinned menu item */
   ['wheel','touchmove','pointerdown','keydown'].forEach(ev=>sc.addEventListener(ev,()=>{navLock=false;},{passive:true}));
   window.addEventListener('resize',updateProgress);
   document.querySelectorAll('.fu').forEach(el=>obs.observe(el));
