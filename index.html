@@ -492,7 +492,7 @@ body {
 .ghost:hover{opacity:0.9;}
 .gf{width:100%;height:100%;}
 .ghost.rev .gf{transform:scaleX(-1);}
-.gf svg{width:100%;height:100%;display:block;shape-rendering:crispEdges;animation:ghostBob 0.5s steps(1) infinite;}
+.gf img{width:100%;height:100%;display:block;image-rendering:pixelated;-webkit-user-drag:none;animation:ghostBob 0.5s steps(1) infinite;}
 .ghost.eaten{pointer-events:none;}
 .ghost.eaten .gf{animation:eaten 0.4s steps(4) forwards;}
 @keyframes ghostRun{from{transform:translateX(-60px);}to{transform:translateX(calc(var(--hw,900px) + 60px));}}
@@ -1698,24 +1698,12 @@ function typeHero(){
   },26);
 }
 
-/* HERO: Pac-Man ghosts */
-const GHOST_MAP=['....######....','..##########..','.############.','.############.','.############.','##############','##############','##############','##############','##############','##############','##############','###..####..###','##....##....##'];
-function ghostSVG(){
-  let r='';
-  GHOST_MAP.forEach((row,y)=>{
-    let x=0;
-    while(x<row.length){
-      if(row[x]==='#'){let s=x;while(x<row.length&&row[x]==='#')x++;r+=`<rect x="${s}" y="${y}" width="${x-s}" height="1"/>`;}
-      else x++;
-    }
-  });
-  return `<svg viewBox="0 0 14 14" aria-hidden="true"><g style="fill:var(--gc)">${r}</g><g fill="#fff"><rect x="3" y="4" width="3" height="4"/><rect x="8" y="4" width="3" height="4"/></g><g fill="#2244cc"><rect x="4" y="6" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/></g></svg>`;
-}
+/* HERO: Pac-Man ghosts, sprites from assets/icons/ghost-*.svg */
 const GHOSTS=[
-  {c:'#ff4444',top:5,dur:17,del:-4,rev:false},
-  {c:'#ff8ad8',top:30,dur:23,del:-12,rev:true},
-  {c:'#33e0ff',top:68,dur:14,del:-2,rev:false},
-  {c:'#ffa640',top:90,dur:20,del:-9,rev:true}
+  {c:'red',top:5,dur:17,del:-4,rev:false},
+  {c:'pink',top:30,dur:23,del:-12,rev:true},
+  {c:'blue',top:68,dur:14,del:-2,rev:false},
+  {c:'orange',top:90,dur:20,del:-9,rev:true}
 ];
 function sizeHero(){
   const h=document.getElementById('hero');
@@ -1732,8 +1720,8 @@ function initGhosts(){
   GHOSTS.forEach(g=>{
     const d=document.createElement('div');
     d.className='ghost'+(g.rev?' rev':'');
-    d.style.cssText=`top:${g.top}%;--gc:${g.c};--dur:${g.dur}s;--del:${g.del}s`;
-    d.innerHTML='<div class="gf">'+ghostSVG()+'</div>';
+    d.style.cssText=`top:${g.top}%;--dur:${g.dur}s;--del:${g.del}s`;
+    d.innerHTML='<div class="gf"><img src="assets/icons/ghost-'+g.c+'.svg" alt="" draggable="false"></div>';
     d.addEventListener('click',()=>catchGhost(d));
     lane.appendChild(d);
   });
