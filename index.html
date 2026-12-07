@@ -512,7 +512,8 @@ body {
     linear-gradient(var(--ph),var(--ph)) right bottom/2px 12px no-repeat;}
 .mcard:hover::after,.mcard:focus-visible::after,.pcard:hover::after{opacity:1;}
 .pix{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;z-index:1;display:none;}
-.badge{position:absolute;top:8px;left:8px;z-index:5;font-family:var(--font);font-size:clamp(7px,0.8vw,8px);padding:4px 6px;background:var(--bb,rgba(0,0,0,0.78));border:1px solid var(--bc,var(--amber));color:var(--bc,var(--amber));letter-spacing:1px;pointer-events:none;}
+.badges{position:absolute;top:8px;left:8px;right:8px;z-index:5;display:flex;flex-wrap:wrap;gap:4px;pointer-events:none;}
+.badge{font-family:var(--font);font-size:clamp(7px,0.8vw,8px);padding:4px 6px;background:var(--bb,rgba(0,0,0,0.78));border:1px solid var(--bc,var(--amber));color:var(--bc,var(--amber));letter-spacing:1px;pointer-events:none;}
 
 /* Stage banner */
 
@@ -800,7 +801,7 @@ body {
           <!-- Optional .mcard / .pcard attributes:
                data-pixel="on|off|32"  image pixelation (number = blocks across)
                data-pixel-open="..."   same for the opened window
-               data-badge="video|play|wip"  corner badge (.mcard only) -->
+               data-badge="game video"     corner badges, one or more of: video play wip proto game plugin -->
           <div class="port-grid">
             <div data-badge="video" class="mcard lg fu" data-group="hide" data-type="youtube" data-youtube-id="F5lmJn4IcvU" data-title="UE5 AI Hide &amp; Seek" data-desc="Hide-and-seek prototype where AI bots play against each other on their own: Behavior Trees, custom BT tasks and EQS" data-title-ru="UE5: ИИ-прятки" data-desc-ru="Прототип пряток, в котором боты сами играют друг с другом: Behavior Trees, свои BT Tasks и EQS" onclick="openLB(this);">
               <div class="vthumb">
@@ -1823,11 +1824,14 @@ function applyPixel(img,blocks){
   else img.addEventListener('load',go,{once:true});
 }
 
-/* BADGES: what the visitor can do with a work, data-badge="video|play|wip" */
+/* BADGES: what a work is and what the visitor can do with it, see data-badge on the cards */
 const BADGES={
   video:{en:'VIDEO',ru:'ВИДЕО',color:'#ffb300',bg:'#1a1200'},
   play:{en:'PLAYABLE',ru:'МОЖНО ПОИГРАТЬ',color:'#33e0ff',bg:'#001a22'},
-  wip:{en:'IN PROGRESS',ru:'В РАБОТЕ',color:'#2dd11b',bg:'#001a05'}
+  wip:{en:'IN PROGRESS',ru:'В РАБОТЕ',color:'#2dd11b',bg:'#001a05'},
+  proto:{en:'PROTOTYPE',ru:'ПРОТОТИП',color:'#ff5ad1',bg:'#22001a'},
+  game:{en:'GAME',ru:'ИГРА',color:'#b18cff',bg:'#120a22'},
+  plugin:{en:'PLUGIN',ru:'ПЛАГИН',color:'#ff7a45',bg:'#220c00'}
 };
 
 /* CARDS: pixel focus on hover, badges, keyboard access */
@@ -1865,20 +1869,21 @@ function pixelFocus(card){
   })();
 }
 function initCards(){
-  document.querySelectorAll('.mcard[data-badge]').forEach(c=>{
-    const d=BADGES[c.dataset.badge];
-    if(!d)return;
-    const b=document.createElement('span');
-    b.className='badge';
-    b.dataset.badge=c.dataset.badge;
-    b.textContent=d[LANG]||d.en;
-    c.dataset.badgeColor=d.color;
-    c.dataset.badgeBg=d.bg;
-    // data-badge-color: цвет текста и рамки, data-badge-bg: цвет фона (любой CSS-цвет)
-    const okColor=v=>!!v&&(!(window.CSS&&window.CSS.supports)||window.CSS.supports('color',v));
-    if(okColor(c.dataset.badgeColor))b.style.setProperty('--bc',c.dataset.badgeColor);
-    if(okColor(c.dataset.badgeBg))b.style.setProperty('--bb',c.dataset.badgeBg);
-    c.appendChild(b);
+  /* data-badge takes one or more keys from BADGES, e.g. data-badge="game video".
+     data-badge-color / data-badge-bg on the card override the colors of all its badges */
+  const okColor=v=>!!v&&(!(window.CSS&&window.CSS.supports)||window.CSS.supports('color',v));
+  document.querySelectorAll('.mcard[data-badge],.scard[data-badge]').forEach(c=>{
+    const keys=c.dataset.badge.split(/[\s,]+/).filter(k=>BADGES[k]);
+    if(!keys.length)return;
+    const box=document.createElement('span');box.className='badges';
+    keys.forEach(k=>{
+      const d=BADGES[k],b=document.createElement('span');
+      b.className='badge';b.dataset.badge=k;b.textContent=d[LANG]||d.en;
+      b.style.setProperty('--bc',okColor(c.dataset.badgeColor)?c.dataset.badgeColor:d.color);
+      b.style.setProperty('--bb',okColor(c.dataset.badgeBg)?c.dataset.badgeBg:d.bg);
+      box.appendChild(b);
+    });
+    c.appendChild(box);
   });
   document.querySelectorAll('.mcard').forEach(c=>{
     c.tabIndex=0;
