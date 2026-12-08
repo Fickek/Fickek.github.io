@@ -491,7 +491,8 @@ body {
 .ghost.rev{animation-direction:reverse;}
 .ghost:hover{opacity:0.9;}
 .gf{width:100%;height:100%;}
-.ghost.rev .gf{transform:scaleX(-1);}
+.ghost.rev .gf,.ghost.mir .gf{transform:scaleX(-1);}
+.ghost.rev.mir .gf{transform:none;}
 .gf img{width:100%;height:100%;display:block;image-rendering:pixelated;-webkit-user-drag:none;animation:ghostBob 0.5s steps(1) infinite;}
 .ghost.eaten{pointer-events:none;}
 .ghost.eaten .gf{animation:eaten 0.4s steps(4) forwards;}
@@ -1698,12 +1699,12 @@ function typeHero(){
   },26);
 }
 
-/* HERO: Pac-Man ghosts, sprites from assets/icons/ghost-*.svg */
+/* HERO: Pac-Man ghosts, sprites from assets/icons/ghost-*.svg. rev = runs right to left, mir = mirror the sprite */
 const GHOSTS=[
   {c:'red',top:5,dur:17,del:-4,rev:false},
   {c:'pink',top:30,dur:23,del:-12,rev:true},
-  {c:'blue',top:68,dur:14,del:-2,rev:false},
-  {c:'orange',top:90,dur:20,del:-9,rev:true}
+  {c:'blue',top:68,dur:14,del:-2,rev:false,mir:true},
+  {c:'orange',top:90,dur:20,del:-9,rev:true,mir:true}
 ];
 function sizeHero(){
   const h=document.getElementById('hero');
@@ -1719,7 +1720,7 @@ function initGhosts(){
   if(!lane||REDUCED)return;
   GHOSTS.forEach(g=>{
     const d=document.createElement('div');
-    d.className='ghost'+(g.rev?' rev':'');
+    d.className='ghost'+(g.rev?' rev':'')+(g.mir?' mir':'');
     d.style.cssText=`top:${g.top}%;--dur:${g.dur}s;--del:${g.del}s`;
     d.innerHTML='<div class="gf"><img src="assets/icons/ghost-'+g.c+'.svg" alt="" draggable="false"></div>';
     d.addEventListener('click',()=>catchGhost(d));
