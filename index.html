@@ -573,7 +573,6 @@ body {
 .scard::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,0.13) 0,rgba(0,0,0,0.13) 1px,transparent 1px,transparent 3px);pointer-events:none;z-index:2;}
 .scard .covlay{opacity:1;flex-direction:row;justify-content:space-between;align-items:flex-end;gap:12px;}
 .scard .covlay h3{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.scard .covlay p{font-family:var(--font);font-size:clamp(6px,0.75vw,8px);color:var(--amber);white-space:nowrap;line-height:1.6;}
 .scard img,.scard video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;}
 .scard-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font);font-size:clamp(8px,1vw,10px);letter-spacing:3px;color:var(--ph3);
   background:repeating-linear-gradient(45deg,rgba(200,255,0,0.04) 0 10px,transparent 10px 20px),var(--bg3);}
@@ -828,21 +827,21 @@ body {
             </div>
             <div class="hero-side">
             <!-- NOW IN DEVELOPMENT: one .scard per slide, switches by itself.
-                 data-title / data-sub (+ data-title-ru / data-sub-ru) fill the bar under the screen.
+                 data-title (+ data-title-ru) is shown at the bottom of the card.
                  Media: <img src="..."> or <video src="..." muted loop playsinline></video>; without media a placeholder is shown.
                  data-badge works like on portfolio cards. -->
             <section class="now" id="now" aria-label="Now in development" aria-roledescription="carousel" tabindex="0">
               <div class="now-stage" id="now-stage">
-                <div class="scard" data-badge="wip" data-title="UE5 TPS Remake" data-title-ru="UE5: TPS-ремейк" data-sub="COMBAT · AI · C++" data-sub-ru="БОЙ · ИИ · C++">
+                <div class="scard" data-badge="wip" data-title="UE5 TPS Remake" data-title-ru="UE5: TPS-ремейк">
                   <img src="assets/images/TPSRemake.webp" width="1600" height="864" decoding="async" alt="UE5 third-person combat prototype in the editor">
                 </div>
-                <div class="scard" data-badge="proto wip" data-title="UE5 Combat Prototype" data-title-ru="UE5: боевой прототип" data-sub="TAKEDOWNS · STAMINA · C++" data-sub-ru="ДОБИВАНИЯ · СТАМИНА · C++">
+                <div class="scard" data-badge="proto wip" data-title="UE5 Combat Prototype" data-title-ru="UE5: боевой прототип">
                   <img src="assets/images/CombatProject.webp" width="1397" height="737" loading="lazy" decoding="async" alt="UE5 combat prototype with a dithered look">
                 </div>
-                <div class="scard" data-badge="plugin wip" data-title="LevelChanges Plugin" data-title-ru="Плагин LevelChanges" data-sub="UE EDITOR · GIT · C++" data-sub-ru="РЕДАКТОР UE · GIT · C++">
+                <div class="scard" data-badge="plugin wip" data-title="LevelChanges Plugin" data-title-ru="Плагин LevelChanges">
                   <img src="assets/images/LevelChangesPlugin.webp" width="1575" height="1120" loading="lazy" decoding="async" style="object-position:top" alt="LevelChanges editor plugin window in Unreal Engine">
                 </div>
-                <div class="scard" data-badge="wip" data-title="First-Person Animations" data-title-ru="Анимации от первого лица" data-sub="BLENDER · PISTOL RIG" data-sub-ru="BLENDER · ПИСТОЛЕТ">
+                <div class="scard" data-badge="wip" data-title="First-Person Animations" data-title-ru="Анимации от первого лица">
                   <img src="assets/images/AnimationBlender.webp" width="1600" height="843" loading="lazy" decoding="async" alt="First-person pistol animation in Blender">
                 </div>
               </div>
@@ -1576,9 +1575,9 @@ function initNow(){
   const slides=[...stage.querySelectorAll('.scard')],n=slides.length;
   if(!n)return;
   const now=document.getElementById('now'),dots=document.getElementById('now-dots');
-  /* title and subtitle overlay on every card, from data-title / data-sub */
+  /* title overlay on every card, from data-title */
   slides.forEach(sl=>{
-    const o=document.createElement('div');o.className='covlay';o.innerHTML='<h3></h3><p></p>';sl.appendChild(o);
+    const o=document.createElement('div');o.className='covlay';o.innerHTML='<h3></h3>';sl.appendChild(o);
     if(!sl.dataset.type)sl.dataset.type=sl.querySelector('video')?'video':'image';
     if(!sl.dataset.src){const m=sl.querySelector('img,video');if(m)sl.dataset.src=m.getAttribute('src');}
   });
@@ -1589,7 +1588,7 @@ function initNow(){
     const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Slide '+(k+1));
     d.addEventListener('click',()=>go(k));dots.appendChild(d);
   });
-  nowRender=()=>{slides.forEach(c=>{const o=c.querySelector('.covlay');if(!o)return;o.children[0].textContent=txt(c,'title');o.children[1].textContent=txt(c,'sub');});
+  nowRender=()=>{slides.forEach(c=>{const o=c.querySelector('.covlay');if(!o)return;o.children[0].textContent=txt(c,'title');});
     [...dots.children].forEach((d,k)=>{d.classList.toggle('on',k===nowCur);d.setAttribute('aria-current',k===nowCur?'true':'false');});};
   function layout(){
     const W=stage.clientWidth,cw=W*0.5,side=0.4,gap=W*0.025;
@@ -1800,7 +1799,7 @@ function renderLBText(){
   const card=lbList[lbIdx];
   if(!card)return;
   document.getElementById('lb-title').textContent=cardText(card,'title');
-  document.getElementById('lb-desc').innerHTML=cardText(card,'desc')||cardText(card,'sub');
+  document.getElementById('lb-desc').innerHTML=cardText(card,'desc');
 }
 function lbStep(d){
   if(lbList.length<2)return;
